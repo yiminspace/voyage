@@ -43,7 +43,7 @@
   color-scheme: light;
   --fg: #1c1c19;
   --fg2: #54534b;
-  --fg3: #7a7970;
+  --fg3: #6b6a61;
   --on-fg: #000000;
   --num: #215da0;
   --uuid: #6a3fa0;
@@ -67,14 +67,14 @@
 
 /* slate 板岩铜 — quarry 原版基准 */
 .vg[data-theme='slate'][data-mode='dark'] { --bg0:#0e1116; --bg1:#1c2028; --bg2:#242a33; --bg3:#2f3641; --line:#404a58; --line2:#525d6e; --accent:#c0824f; --accent-hi:#d4966a; --accent-ink:#241407; }
-.vg[data-theme='slate'][data-mode='light'] { --bg0:#f4f3ee; --bg1:#ffffff; --bg2:#f0efe9; --bg3:#e7e5dd; --line:#d6d3c7; --line2:#bfbaa9; --accent:#b06a34; --accent-hi:#c17b43; --accent-ink:#ffffff; }
+.vg[data-theme='slate'][data-mode='light'] { --bg0:#f4f3ee; --bg1:#ffffff; --bg2:#f0efe9; --bg3:#e7e5dd; --line:#d6d3c7; --line2:#bfbaa9; --accent:#a6602b; --accent-hi:#b87039; --accent-ink:#ffffff; }
 /* 语义色: ok/red 是 quarry 原版实测值, 连同推导位一并写死; warn 为本次新增 */
-.vg[data-theme='slate'][data-mode='dark'] { --ok:#8fb48c; --ok-bg:#232f24; --warn:#c9a227; --red:#c0504a; --red-bg:#3a2222; --red-fg:#e79a93; }
-.vg[data-theme='slate'][data-mode='light'] { --ok:#4f7a48; --ok-bg:#e6efe2; --warn:#8a6a12; --red:#b23b34; --red-bg:#f6e3e1; --red-fg:#8f2f29; }
+.vg[data-theme='slate'][data-mode='dark'] { --ok:#8fb48c; --ok-bg:#232f24; --ok-fg:#8fb48c; --warn:#c9a227; --red:#c0504a; --red-bg:#3a2222; --red-fg:#e79a93; }
+.vg[data-theme='slate'][data-mode='light'] { --ok:#4f7a48; --ok-bg:#e6efe2; --ok-fg:#3c6336; --warn:#8a6a12; --red:#b23b34; --red-bg:#f6e3e1; --red-fg:#8f2f29; }
 
 /* ink 纸墨朱 — 暖墨 + 朱砂, 阅读应用主场 */
-.vg[data-theme='ink'][data-mode='dark'] { --bg0:#131211; --bg1:#1d1b19; --bg2:#262321; --bg3:#312d2a; --line:#46403b; --line2:#59524b; --accent:#c14b38; --accent-hi:#d4604c; --accent-ink:#ffffff; --ok:#8fa876; --warn:#c99a3f; --red:#cc4f63; }
-.vg[data-theme='ink'][data-mode='light'] { --bg0:#f6f3ec; --bg1:#ffffff; --bg2:#f1ede3; --bg3:#e8e2d4; --line:#d9d2c2; --line2:#c1b8a3; --accent:#b23b2b; --accent-hi:#c24b3a; --accent-ink:#ffffff; --ok:#5a7040; --warn:#8a6414; --red:#a32f45; }
+.vg[data-theme='ink'][data-mode='dark'] { --bg0:#131211; --bg1:#1d1b19; --bg2:#262321; --bg3:#312d2a; --line:#46403b; --line2:#59524b; --accent:#c14b38; --accent-hi:#d4604c; --accent-ink:#ffffff; --ok:#8fa876; --warn:#c99a3f; --red:#dc6476; }
+.vg[data-theme='ink'][data-mode='light'] { --bg0:#f6f3ec; --bg1:#ffffff; --bg2:#f1ede3; --bg3:#e8e2d4; --line:#d9d2c2; --line2:#c1b8a3; --accent:#b23b2b; --accent-hi:#c24b3a; --accent-ink:#ffffff; --ok:#4d6435; --warn:#8a6414; --red:#a32f45; }
 /* ink 的 accent 本身就是朱红, 错误色若也走朱红会与主色糊在一起, 故偏玫红拉开 */
 
 /* --------------------------------------------------------------------------
@@ -88,7 +88,7 @@
    accent 取 Primer 的链接蓝 (fg.accent #58a6ff) 而非按钮蓝 (#1f6feb): 本主题
    同时是 evolve GUI 的基准, 逐值对齐它既有的 Primer 配色, 见 yiminlab#406。 */
 .vg[data-theme='github'][data-mode='dark'] { --bg0:#0d1117; --bg1:#161b22; --bg2:#1c2128; --bg3:#262c36; --line:#30363d; --line2:#444c56; --accent:#58a6ff; --accent-hi:#79c0ff; --accent-ink:#0a1220; }
-.vg[data-theme='github'][data-mode='light'] { --bg0:#f6f7f9; --bg1:#ffffff; --bg2:#eef0f3; --bg3:#eaeef2; --line:#dfe2e7; --line2:#afb8c1; --accent:#2563eb; --accent-hi:#3b82f6; --accent-ink:#ffffff; }
+.vg[data-theme='github'][data-mode='light'] { --bg0:#f6f7f9; --bg1:#ffffff; --bg2:#eef0f3; --bg3:#dfe4ea; --line:#dfe2e7; --line2:#afb8c1; --accent:#2563eb; --accent-hi:#3b82f6; --accent-ink:#ffffff; }
 /* 语义色: Primer 的 success / attention / danger, 染色底沿用 evolve 的半透明叠色 */
 .vg[data-theme='github'][data-mode='dark'] {
   --ok:#3fb950;   --ok-bg:rgba(46, 160, 67, 0.18);   --ok-fg:#3fb950;
@@ -102,39 +102,38 @@
 }
 
 /* nord 北极 — Nord (nordtheme.com), 冷蓝灰 + Frost; 语义色取 Aurora */
-.vg[data-theme='nord'][data-mode='dark'] { --bg0:#242933; --bg1:#2e3440; --bg2:#3b4252; --bg3:#434c5e; --line:#4c566a; --line2:#5d6a82; --accent:#88c0d0; --accent-hi:#9fd0de; --accent-ink:#10171e; --ok:#a3be8c; --warn:#ebcb8b; --red:#bf616a; }
-.vg[data-theme='nord'][data-mode='light'] { --bg0:#eceff4; --bg1:#f9fafc; --bg2:#e5e9f0; --bg3:#d8dee9; --line:#c5cede; --line2:#a9b6cb; --accent:#5e81ac; --accent-hi:#7093bc; --accent-ink:#ffffff; --ok:#5c7a45; --warn:#8a6a1f; --red:#a04751; }
+.vg[data-theme='nord'][data-mode='dark'] { --bg0:#242933; --bg1:#2e3440; --bg2:#3b4252; --bg3:#434c5e; --line:#4c566a; --line2:#5d6a82; --accent:#88c0d0; --accent-hi:#9fd0de; --accent-ink:#10171e; --ok:#a3be8c; --warn:#ebcb8b; --red:#ee98a0; }
+.vg[data-theme='nord'][data-mode='light'] { --bg0:#eceff4; --bg1:#f9fafc; --bg2:#e5e9f0; --bg3:#d8dee9; --line:#c5cede; --line2:#a9b6cb; --accent:#4c6f99; --accent-hi:#5e81ac; --accent-ink:#ffffff; --ok:#4b6936; --warn:#8a6a1f; --red:#a04751; }
 
 /* tokyo 东京夜 — Tokyo Night (enkia), 靛蓝夜航; 语义色取 night/day 官方档 */
 .vg[data-theme='tokyo'][data-mode='dark'] { --bg0:#16161e; --bg1:#1a1b26; --bg2:#24283b; --bg3:#2f334d; --line:#3b4261; --line2:#4e577d; --accent:#7aa2f7; --accent-hi:#94b5ff; --accent-ink:#0e1017; --ok:#9ece6a; --warn:#e0af68; --red:#f7768e; }
-.vg[data-theme='tokyo'][data-mode='light'] { --bg0:#e1e2e7; --bg1:#f2f3f7; --bg2:#e9e9ec; --bg3:#d5d6db; --line:#c4c8da; --line2:#a4aac6; --accent:#2e7de9; --accent-hi:#4a90f0; --accent-ink:#ffffff; --ok:#587539; --warn:#8c6c3e; --red:#c14459; }
+.vg[data-theme='tokyo'][data-mode='light'] { --bg0:#e1e2e7; --bg1:#f2f3f7; --bg2:#e6e7ed; --bg3:#d5d6db; --line:#c4c8da; --line2:#a4aac6; --accent:#256bd4; --accent-hi:#3b80e6; --accent-ink:#ffffff; --ok:#48662c; --warn:#846028; --red:#b5384e; }
 
 /* catppuccin 摩卡 — Catppuccin Mocha/Latte (catppuccin.com), 柔和粉彩紫 */
 .vg[data-theme='catppuccin'][data-mode='dark'] { --bg0:#181825; --bg1:#1e1e2e; --bg2:#313244; --bg3:#45475a; --line:#494d64; --line2:#585b70; --accent:#cba6f7; --accent-hi:#dabffa; --accent-ink:#171722; --ok:#a6e3a1; --warn:#f9e2af; --red:#f38ba8; }
-.vg[data-theme='catppuccin'][data-mode='light'] { --bg0:#eff1f5; --bg1:#ffffff; --bg2:#e6e9ef; --bg3:#dce0e8; --line:#ccd0da; --line2:#9ca0b0; --accent:#8839ef; --accent-hi:#9a52f5; --accent-ink:#ffffff; --ok:#40a02b; --warn:#df8e1d; --red:#d20f39; }
+.vg[data-theme='catppuccin'][data-mode='light'] { --bg0:#eff1f5; --bg1:#ffffff; --bg2:#e6e9ef; --bg3:#dce0e8; --line:#ccd0da; --line2:#9ca0b0; --accent:#8839ef; --accent-hi:#9a52f5; --accent-ink:#ffffff; --ok:#267618; --warn:#925804; --red:#d20f39; }
 
 /* onedark 原子 — One Dark / One Light (Atom), 中性耐看 */
-.vg[data-theme='onedark'][data-mode='dark'] { --bg0:#21252b; --bg1:#282c34; --bg2:#2f343e; --bg3:#3a4048; --line:#464e5c; --line2:#575f6f; --accent:#61afef; --accent-hi:#7cbdf2; --accent-ink:#0c1a26; --ok:#98c379; --warn:#e5c07b; --red:#e06c75; }
-.vg[data-theme='onedark'][data-mode='light'] { --bg0:#f0f0f1; --bg1:#fafafa; --bg2:#eaeaeb; --bg3:#dbdbdc; --line:#ccccce; --line2:#a9a9ab; --accent:#4078f2; --accent-hi:#5589f4; --accent-ink:#ffffff; --ok:#50a14f; --warn:#996a01; --red:#ca4a41; }
+.vg[data-theme='onedark'][data-mode='dark'] { --bg0:#21252b; --bg1:#282c34; --bg2:#2f343e; --bg3:#3a4048; --line:#464e5c; --line2:#575f6f; --accent:#61afef; --accent-hi:#7cbdf2; --accent-ink:#0c1a26; --ok:#98c379; --warn:#e5c07b; --red:#f0848c; }
+.vg[data-theme='onedark'][data-mode='light'] { --bg0:#f0f0f1; --bg1:#fafafa; --bg2:#eaeaeb; --bg3:#dbdbdc; --line:#ccccce; --line2:#a9a9ab; --accent:#3169e0; --accent-hi:#487cf0; --accent-ink:#ffffff; --ok:#2e762e; --warn:#8d5e00; --red:#bd3e36; }
 
-/* solarized 日晒 — Solarized (Ethan Schoonover), 学院派经典
-   语义色 dark/light 同值: Solarized 的强调色本就设计为两档通用, 只换背景不换前景 */
-.vg[data-theme='solarized'][data-mode='dark'] { --bg0:#00212b; --bg1:#002b36; --bg2:#073642; --bg3:#10414e; --line:#1d4c58; --line2:#2f6270; --accent:#268bd2; --accent-hi:#3f9fdf; --accent-ink:#ffffff; --ok:#859900; --warn:#b58900; --red:#dc322f; }
-.vg[data-theme='solarized'][data-mode='light'] { --bg0:#f7efd8; --bg1:#fdf6e3; --bg2:#f1e9d2; --bg3:#eee8d5; --line:#ddd4b8; --line2:#c4baa0; --accent:#268bd2; --accent-hi:#3f9fdf; --accent-ink:#ffffff; --ok:#6b7a00; --warn:#94700a; --red:#c32b28; }
+/* solarized 日晒 — Solarized (Ethan Schoonover), 学院派经典 */
+.vg[data-theme='solarized'][data-mode='dark'] { --bg0:#00212b; --bg1:#002b36; --bg2:#073642; --bg3:#10414e; --line:#1d4c58; --line2:#2f6270; --accent:#268bd2; --accent-hi:#3f9fdf; --accent-ink:#001721; --ok:#96ab08; --warn:#c99808; --red:#f46662; }
+.vg[data-theme='solarized'][data-mode='light'] { --bg0:#f7efd8; --bg1:#fdf6e3; --bg2:#f1e9d2; --bg3:#e4dbc2; --line:#ddd4b8; --line2:#c4baa0; --accent:#1d72b0; --accent-hi:#2b86c7; --accent-ink:#ffffff; --ok:#5c6b00; --warn:#805a02; --red:#be2b28; }
 
 /* rosepine 玫瑰松 — Rosé Pine main/dawn (rosepinetheme.com), 哑光玫瑰
    ok 取 foam (青) 而非 pine: 该色板没有绿, foam 是其体系里承担"通过"语义的位 */
 .vg[data-theme='rosepine'][data-mode='dark'] { --bg0:#191724; --bg1:#1f1d2e; --bg2:#26233a; --bg3:#312e48; --line:#403d52; --line2:#524f67; --accent:#ebbcba; --accent-hi:#f2cfce; --accent-ink:#291a19; --ok:#9ccfd8; --warn:#f6c177; --red:#eb6f92; }
-.vg[data-theme='rosepine'][data-mode='light'] { --bg0:#faf4ed; --bg1:#fffaf3; --bg2:#f2e9e1; --bg3:#e9dfd8; --line:#dfdad9; --line2:#c1bcbb; --accent:#b4637a; --accent-hi:#d7827e; --accent-ink:#ffffff; --ok:#56949f; --warn:#a06a1a; --red:#b4405e; }
+.vg[data-theme='rosepine'][data-mode='light'] { --bg0:#faf4ed; --bg1:#fffaf3; --bg2:#f2e9e1; --bg3:#e6dbd2; --line:#dfdad9; --line2:#c1bcbb; --accent:#a6516a; --accent-hi:#bc6880; --accent-ink:#ffffff; --ok:#306d78; --warn:#8c580e; --red:#b4405e; }
 
 /* everforest 常青林 — Everforest (sainnhe), 护眼绿低对比
    accent 本身是林绿, ok 若同用会与主色糊在一起, 故取色板里更黄的 aqua/green 区分 */
-.vg[data-theme='everforest'][data-mode='dark'] { --bg0:#272e33; --bg1:#2d353b; --bg2:#343f44; --bg3:#3d484d; --line:#475258; --line2:#56635f; --accent:#a7c080; --accent-hi:#b7cf95; --accent-ink:#1c2418; --ok:#83c092; --warn:#dbbc7f; --red:#e67e80; }
-.vg[data-theme='everforest'][data-mode='light'] { --bg0:#f4f0d9; --bg1:#fdf6e3; --bg2:#efebd4; --bg3:#e6e2cc; --line:#d5d0b6; --line2:#bdb8a0; --accent:#8da101; --accent-hi:#a0b420; --accent-ink:#ffffff; --ok:#35a77c; --warn:#bf7f18; --red:#f85552; }
+.vg[data-theme='everforest'][data-mode='dark'] { --bg0:#272e33; --bg1:#2d353b; --bg2:#343f44; --bg3:#3d484d; --line:#475258; --line2:#56635f; --accent:#a7c080; --accent-hi:#b7cf95; --accent-ink:#1c2418; --ok:#90cca2; --warn:#e6b85a; --red:#faa2a4; }
+.vg[data-theme='everforest'][data-mode='light'] { --bg0:#f4f0d9; --bg1:#fdf6e3; --bg2:#efebd4; --bg3:#e3dec4; --line:#d5d0b6; --line2:#bdb8a0; --accent:#5e7400; --accent-hi:#708814; --accent-ink:#ffffff; --ok:#1f7050; --warn:#865404; --red:#b82c29; }
 
 /* iris 鸢尾 — Taskdeck demo 原值: 冷白/深蓝底 + 清晰紫色强调。
    与 quiet 系列不同, 这套色板刻意保留更强的面层和边界差, 供控制台类界面使用。 */
-.vg[data-theme='iris'][data-mode='dark'] { --bg0:#080d1a; --bg1:#11182a; --bg2:#1b263e; --bg3:#24314c; --line:#34425e; --line2:#53627d; --accent:#9b8cff; --accent-hi:#b0a5ff; --accent-ink:#ffffff; --ok:#54d6a5; --warn:#fdb022; --red:#ff8a72; }
+.vg[data-theme='iris'][data-mode='dark'] { --bg0:#080d1a; --bg1:#11182a; --bg2:#1b263e; --bg3:#24314c; --line:#34425e; --line2:#53627d; --accent:#9b8cff; --accent-hi:#b0a5ff; --accent-ink:#0f0c24; --ok:#54d6a5; --warn:#fdb022; --red:#ff8a72; }
 .vg[data-theme='iris'][data-mode='light'] { --bg0:#f4f6fb; --bg1:#ffffff; --bg2:#eef1f8; --bg3:#e6eaf3; --line:#d0d5dd; --line2:#98a2b3; --accent:#6558e8; --accent-hi:#7b6ff0; --accent-ink:#ffffff; --ok:#087f5b; --warn:#8a5a00; --red:#c4320a; }
 
 /* signal 信号 — 纯黑白工作台 + Primer 工具蓝。
@@ -146,7 +145,7 @@
    色板抽象自消息轨迹、日志与遥测类界面；红绿方向含义仍由宿主应用映射，
    Voyage 这里只提供 accent / ok / red 的通用语义。 */
 .vg[data-theme='trace'][data-mode='dark'] { --bg0:#0e1c30; --bg1:#152540; --bg2:#1b2d49; --bg3:#223857; --line:#283c60; --line2:#3b5278; --accent:#ff8f77; --accent-hi:#ffa38e; --accent-ink:#26100b; --ok:#55cfa4; --warn:#e0b34e; --red:#ff6f91; }
-.vg[data-theme='trace'][data-mode='light'] { --bg0:#f2f1e8; --bg1:#faf9f2; --bg2:#ecebe0; --bg3:#e4e3d6; --line:#d6d5c3; --line2:#b9b9a5; --accent:#b93a28; --accent-hi:#cc503c; --accent-ink:#ffffff; --ok:#1c6e55; --warn:#9a6a10; --red:#c63255; }
+.vg[data-theme='trace'][data-mode='light'] { --bg0:#f2f1e8; --bg1:#faf9f2; --bg2:#ecebe0; --bg3:#e4e3d6; --line:#d6d5c3; --line2:#b9b9a5; --accent:#b93a28; --accent-hi:#cc503c; --accent-ink:#ffffff; --ok:#1c6e55; --warn:#8c5e08; --red:#c63255; }
 
 /* examhall 考场 — 白底黑字的机考界面 / 白字黑底。
    light 的 bg2 / bg3 / line 与参照机考界面实测值一致 (说明条底、首题的禁用步进钮、
@@ -307,6 +306,15 @@
   --app-img: radial-gradient(720px 320px at 86% -8%, color-mix(in srgb, var(--g1) 20%, transparent), transparent 62%),
              radial-gradient(560px 300px at -6% 108%, color-mix(in srgb, var(--g2) 12%, transparent), transparent 60%);
 }
+/* 浅色玻璃: 58% 透明在浅灰底上容易蒙尘发灰, 提高磨砂不透明度并用亮白高光描边 */
+.vg[data-style='glass'][data-mode='light'] {
+  --surf-1: color-mix(in srgb, var(--bg1) 80%, transparent);
+  --surf-2: color-mix(in srgb, var(--bg2) 74%, transparent);
+  --stripe: color-mix(in srgb, var(--bg1) 55%, transparent);
+  --line-c: color-mix(in srgb, #ffffff 55%, var(--line));
+  --app-img: radial-gradient(720px 320px at 86% -8%, color-mix(in srgb, var(--g1) 14%, transparent), transparent 64%),
+             radial-gradient(560px 300px at -6% 108%, color-mix(in srgb, var(--g2) 10%, transparent), transparent 62%);
+}
 .vg[data-style='soft'] {
   --r-win: 18px;
   --r-btn: 10px;
@@ -381,10 +389,11 @@
   --num: #7dabdc;
   --ts: #5fb8a4;
   --null: #848c97;
-  /* 大面积填充: 明度砍 ~40%, 色相饱和度保留; 对比转移到控件内部 (白字 vs 深底) */
+  /* 大面积填充: oklch 空间压明度保色度, 避免粉彩在 sRGB 混黑后发灰发泥;
+     对比转移到控件内部 (白字 vs 深底) */
   --fill-grad: linear-gradient(120deg,
-    color-mix(in srgb, var(--g1) 58%, #06070a),
-    color-mix(in srgb, var(--g2) 58%, #06070a));
+    color-mix(in oklch, var(--g1) 52%, #080a10),
+    color-mix(in oklch, var(--g2) 52%, #080a10));
   --fill-ink: #f3f1ee;
 }
 .vg[data-tone='crisp'] {
@@ -408,10 +417,105 @@
       覆盖掉这里的值。
    -------------------------------------------------------------------------- */
 
-/* ink 纸墨朱: 暖色纸感底 + 暖灰次级文字 */
+/* ink 纸墨朱: 暖色纸感底 + 暖灰文字 */
 .vg[data-theme='ink'][data-mode='dark'] {
   --fg2: #c4bcae;
   --fg3: #a09a8e;
+}
+.vg[data-theme='ink'][data-mode='light'] {
+  --fg: #24211c;
+  --fg2: #575248;
+  --fg3: #6c665a;
+}
+
+/* github 石墨浅色: Primer 冷中性灰, 避免继承暖灰基座 */
+.vg[data-theme='github'][data-mode='light'] {
+  --fg: #1f2328;
+  --fg2: #59636e;
+  --fg3: #656d76;
+}
+
+/* nord 北极: Snow Storm / Polar Night 冷冰灰文字 */
+.vg[data-theme='nord'][data-mode='dark'] {
+  --fg: #eceff4;
+  --fg2: #d8dee9;
+  --fg3: #a6b2c6;
+}
+.vg[data-theme='nord'][data-mode='light'] {
+  --fg: #2e3440;
+  --fg2: #434c5e;
+  --fg3: #5b667c;
+}
+
+/* tokyo 东京夜: 靛蓝微光文字 */
+.vg[data-theme='tokyo'][data-mode='dark'] {
+  --fg: #c0caf5;
+  --fg2: #a9b1d6;
+  --fg3: #868fb8;
+}
+.vg[data-theme='tokyo'][data-mode='light'] {
+  --fg: #2c3456;
+  --fg2: #4a5378;
+  --fg3: #5b6488;
+}
+
+/* catppuccin 摩卡: Mocha / Latte 薰衣草紫灰文字 */
+.vg[data-theme='catppuccin'][data-mode='dark'] {
+  --fg: #cdd6f4;
+  --fg2: #bac2de;
+  --fg3: #a6adc8;
+}
+.vg[data-theme='catppuccin'][data-mode='light'] {
+  --fg: #4c4f69;
+  --fg2: #5c5f77;
+  --fg3: #6c6f85;
+}
+
+/* onedark 原子浅色: Atom One Light 中性冷灰 */
+.vg[data-theme='onedark'][data-mode='light'] {
+  --fg: #383a42;
+  --fg2: #575a66;
+  --fg3: #696c77;
+}
+
+/* solarized 日晒: 青灰 / 青墨学院派文字 */
+.vg[data-theme='solarized'][data-mode='dark'] {
+  --fg: #d5e2e2;
+  --fg2: #9eb0b2;
+  --fg3: #839496;
+}
+.vg[data-theme='solarized'][data-mode='light'] {
+  --fg: #3b4f56;
+  --fg2: #536970;
+  --fg3: #596f77;
+}
+
+/* rosepine 玫瑰松: 月白 / 暮紫文字 + 粉彩暗色主按钮微调避免发灰 */
+.vg[data-theme='rosepine'][data-mode='dark'] {
+  --fg: #e0def4;
+  --fg2: #b4b0cc;
+  --fg3: #908caa;
+}
+.vg[data-theme='rosepine'][data-mode='dark'][data-tone='quiet'] {
+  --fill-grad: linear-gradient(120deg, #8f4d5e, #7d4558);
+  --fill-ink: #faf4ed;
+}
+.vg[data-theme='rosepine'][data-mode='light'] {
+  --fg: #464166;
+  --fg2: #5f5b78;
+  --fg3: #6c6886;
+}
+
+/* everforest 常青林: 暖羊皮纸 / 青墨森林文字 */
+.vg[data-theme='everforest'][data-mode='dark'] {
+  --fg: #d3c6aa;
+  --fg2: #b5ab95;
+  --fg3: #98a090;
+}
+.vg[data-theme='everforest'][data-mode='light'] {
+  --fg: #3c474d;
+  --fg2: #536067;
+  --fg3: #626e74;
 }
 
 /* iris: 精确保留 Taskdeck demo 的三级文字灰阶。 */
@@ -440,17 +544,17 @@
   --app-img: none;
 }
 
-/* trace: 保留记录纸的暖墨与蓝图的冷灰文字层级。 */
+/* trace: 保留记录纸的暖墨与蓝图的冷灰文字层级, 同时保证 fg3 过 AA 门槛。 */
 .vg[data-theme='trace'][data-mode='dark'] {
   --fg: #dbe4f4;
-  --fg2: #93a3c0;
-  --fg3: #5f7091;
+  --fg2: #9eb0cf;
+  --fg3: #8395b8;
   --num: #93b2f5;
 }
 .vg[data-theme='trace'][data-mode='light'] {
   --fg: #272b20;
-  --fg2: #666b58;
-  --fg3: #94988a;
+  --fg2: #555a48;
+  --fg3: #666b59;
   --num: #35508f;
 }
 
