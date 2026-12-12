@@ -204,9 +204,9 @@ describe('tokens.css 对比度与表面阶梯守卫', () => {
     const p = w1 / (w1 + w2);
     const L = L1 * p + L2 * (1 - p);
     const C = C1 * p + C2 * (1 - p);
-    const h = C2 < 0.01
+    const h = C2 < 1e-6
       ? h1
-      : C1 < 0.01
+      : C1 < 1e-6
         ? h2
         : h1 + ((((h2 - h1 + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * (1 - p));
     return oklabToRgb([L, C * Math.cos(h), C * Math.sin(h)]);
@@ -270,12 +270,47 @@ describe('tokens.css 对比度与表面阶梯守卫', () => {
     const raw: Record<string, string> = {};
     for (const b of matched) Object.assign(raw, b.vars);
 
+    const splitTopLevelArgs = (expr: string): string[] => {
+      const parts: string[] = [];
+      let depth = 0;
+      let start = 0;
+      for (let i = 0; i < expr.length; i += 1) {
+        const ch = expr[i];
+        if (ch === '(') depth += 1;
+        else if (ch === ')') depth -= 1;
+        else if (ch === ',' && depth === 0) {
+          parts.push(expr.slice(start, i).trim());
+          start = i + 1;
+        }
+      }
+      parts.push(expr.slice(start).trim());
+      return parts.filter(Boolean);
+    };
+
+    const resolveStops = (val: string, depth = 0): Rgb[] => {
+      if (depth > 12) throw new Error(`Color cycle: ${val}`);
+      const s = val.trim();
+      if (s.startsWith('var(')) {
+        const inner = splitTopLevelArgs(s.slice(4, -1));
+        const name = inner[0];
+        if (raw[name]) return resolveStops(raw[name], depth + 1);
+        if (inner[1]) return resolveStops(inner.slice(1).join(','), depth + 1);
+        throw new Error(`Unresolved var: ${name}`);
+      }
+      if (s.startsWith('linear-gradient(') && s.endsWith(')')) {
+        const args = splitTopLevelArgs(s.slice('linear-gradient('.length, -1));
+        const stops = /^(\d+deg|to\s)/i.test(args[0] ?? '') ? args.slice(1) : args;
+        return stops.flatMap((stop) => resolveStops(stop, depth + 1));
+      }
+      return [resolve(s, depth)];
+    };
+
     const resolve = (val: string, depth = 0): Rgb => {
       if (depth > 12) throw new Error(`Color cycle: ${val}`);
       const s = val.trim();
       if (s.startsWith('var(')) {
-        const inner = s.slice(4, -1).split(',');
-        const name = inner[0].trim();
+        const inner = splitTopLevelArgs(s.slice(4, -1));
+        const name = inner[0];
         if (raw[name]) return resolve(raw[name], depth + 1);
         if (inner[1]) return resolve(inner.slice(1).join(','), depth + 1);
         throw new Error(`Unresolved var: ${name}`);
@@ -296,12 +331,10 @@ describe('tokens.css 对比度与表面阶梯守卫', () => {
         const c2 = resolve(cm[4], depth + 1);
         return cm[1] === 'oklch' ? mixOklch(c1, p1, c2, p2) : mixRgb(c1, p1, c2, p2);
       }
-      const lg = s.match(/^linear-gradient\([^,]+,\s*(.+?),\s*(.+)\)$/);
-      if (lg) return resolve(lg[2], depth + 1);
       throw new Error(`Unsupported color expression: ${s}`);
     };
 
-    return { resolve };
+    return { resolve, resolveStops };
   }
 
   it.each(
@@ -309,7 +342,7 @@ describe('tokens.css 对比度与表面阶梯守卫', () => {
       VOYAGE_MODES.map((mode) => [preset.id, mode, preset.style, preset.tone] as const),
     ),
   )('%s x %s (%s/%s) 满足文字、按钮、语义色对比度与表面阶梯门槛', (theme, mode, style, tone) => {
-    const { resolve } = resolveTheme({ theme, mode, style, tone });
+    const { resolve, resolveStops } = resolveTheme({ theme, mode, style, tone });
     const bg1 = resolve('var(--bg1)');
     const bg2 = resolve('var(--bg2)');
     const bg3 = resolve('var(--bg3)');
@@ -319,8 +352,13 @@ describe('tokens.css 对比度与表面阶梯守卫', () => {
     expect(contrastRatio(resolve('var(--fg2)'), bg1)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(resolve('var(--fg3)'), bg1)).toBeGreaterThanOrEqual(4.5);
 
-    // 主按钮与 Logo 对比度
-    expect(contrastRatio(resolve('var(--fill-ink)'), resolve('var(--fill-grad)'))).toBeGreaterThanOrEqual(4.5);
+    // 主按钮全部渐变色标与 Logo 对比度
+    const fillInk = resolve('var(--fill-ink)');
+    const fillStops = resolveStops('var(--fill-grad)');
+    expect(fillStops.length).toBeGreaterThan(0);
+    for (const stop of fillStops) {
+      expect(contrastRatio(fillInk, stop)).toBeGreaterThanOrEqual(4.5);
+    }
     expect(contrastRatio(resolve('var(--acc-ink)'), resolve('var(--acc)'))).toBeGreaterThanOrEqual(4.5);
 
     // 控件 hover 阶梯 (bg2 -> bg3 必须有可分辨变化)

@@ -372,7 +372,7 @@
 
 /* ---- 状态徽章 ---- */
 .vg-state { font-size: 11px; padding: 1px 8px; border-radius: var(--r-pill); }
-.vg-state.ok { background: var(--ok-bg); color: var(--ok); }
+.vg-state.ok { background: var(--ok-bg); color: var(--ok-fg); }
 /* warn 此前借用 accent 顶替 (当时无警告色 token), 会让"待处理"与主色动作混淆;
    现走各主题自己的 --warn 种子色 */
 .vg-state.warn { background: var(--warn-bg); color: var(--warn-fg); }

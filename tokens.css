@@ -389,11 +389,12 @@
   --num: #7dabdc;
   --ts: #5fb8a4;
   --null: #848c97;
-  /* 大面积填充: oklch 空间压明度保色度, 避免粉彩在 sRGB 混黑后发灰发泥;
+  /* 大面积填充: oklch 空间混合无彩度中性黑 (#080808, C=0) 压明度保色相,
+     避免 sRGB 混黑发灰或有色黑端点在 oklch 极坐标下产生色相偏移;
      对比转移到控件内部 (白字 vs 深底) */
   --fill-grad: linear-gradient(120deg,
-    color-mix(in oklch, var(--g1) 52%, #080a10),
-    color-mix(in oklch, var(--g2) 52%, #080a10));
+    color-mix(in oklch, var(--g1) 52%, #080808),
+    color-mix(in oklch, var(--g2) 52%, #080808));
   --fill-ink: #f3f1ee;
 }
 .vg[data-tone='crisp'] {
@@ -482,7 +483,7 @@
 .vg[data-theme='solarized'][data-mode='dark'] {
   --fg: #d5e2e2;
   --fg2: #9eb0b2;
-  --fg3: #839496;
+  --fg3: #93a1a1;
 }
 .vg[data-theme='solarized'][data-mode='light'] {
   --fg: #3b4f56;
@@ -510,7 +511,7 @@
 .vg[data-theme='everforest'][data-mode='dark'] {
   --fg: #d3c6aa;
   --fg2: #b5ab95;
-  --fg3: #98a090;
+  --fg3: #a2aa9a;
 }
 .vg[data-theme='everforest'][data-mode='light'] {
   --fg: #3c474d;
